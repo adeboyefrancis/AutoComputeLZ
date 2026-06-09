@@ -20,7 +20,7 @@ The solution provides:
 
 ---
 
-# Architecture
+## Architecture
 
 The following diagram shows the Azure Compute Landing Zone Architecture
 
@@ -30,7 +30,7 @@ The following diagram shows the Azure Compute Landing Zone Architecture
 
 ---
 
-# Azure Documentation Reference
+## Azure Documentation Reference
 
 - [Microsoft Documentation](<(https://learn.microsoft.com/en-us/azure/?product=popular)>)
 - [az group](https://learn.microsoft.com/en-us/cli/azure/group)
@@ -43,7 +43,7 @@ The following diagram shows the Azure Compute Landing Zone Architecture
 
 ---
 
-# Prerequisites
+## Prerequisites
 
 - Azure Subscription
 - Contributor access to target subscription
@@ -71,7 +71,7 @@ az account show
 
 ---
 
-# Environment Variables
+## Set Environment Variables
 
 Create a `.env` file:
 
@@ -95,7 +95,7 @@ TAGS="Environment=Development Project=CRLabs CostCenter=CloudOps"
 
 ---
 
-# SSH Key Management
+## SSH Key Management
 
 Generate an SSH key pair locally:
 
@@ -131,7 +131,7 @@ chmod 600 ssh/dev_vm
 
 ---
 
-# 1. Create Resource Group
+## 1. Create Resource Group
 
 ```bash
 az group create \
@@ -150,9 +150,9 @@ az group show \
 
 ---
 
-# 2. Build Secure Networking
+## 2. Build Secure Networking
 
-## Create Virtual Network
+### Create Virtual Network
 
 ```bash
 az network vnet create \
@@ -162,7 +162,7 @@ az network vnet create \
 --location $LOCATION
 ```
 
-## Create Subnet
+### Create Subnet
 
 ```bash
 az network vnet subnet create \
@@ -172,7 +172,7 @@ az network vnet subnet create \
 --address-prefixes $SUBNET_PREFIX
 ```
 
-## Create Network Security Group
+### Create Network Security Group
 
 ```bash
 az network nsg create \
@@ -180,7 +180,7 @@ az network nsg create \
 --name $NSG_NAME
 ```
 
-## Restrict SSH Access
+### Restrict SSH Access
 
 Allow SSH from your public IP only:
 
@@ -209,7 +209,7 @@ az network vnet subnet update \
 
 ---
 
-# 3. Create Log Analytics Workspace
+## 3. Create Log Analytics Workspace
 
 ```bash
 az monitor log-analytics workspace create \
@@ -227,7 +227,7 @@ az monitor log-analytics workspace show \
 
 ---
 
-# 4. Create Azure Key Vault
+## 4. Create Azure Key Vault
 
 ```bash
 az keyvault create \
@@ -247,7 +247,7 @@ az keyvault secret set \
 
 ---
 
-# 5. Deploy Linux VM
+## 5. Deploy Linux VM
 
 Features enabled:
 
@@ -285,7 +285,7 @@ az vm show \
 
 ---
 
-# 6. Configure Managed Identity
+## 6. Configure Managed Identity
 
 Retrieve Principal ID:
 
@@ -300,13 +300,13 @@ Assign Key Vault access:
 ```bash
 az role assignment create \
 --assignee <principal-id> \
---role "Key Vault Secrets User" \
+--role "Key Vault Secrets Officer" \
 --scope <keyvault-resource-id>
 ```
 
 ---
 
-# 7. Install Azure Monitor Agent (AMA)
+## 7. Install Azure Monitor Agent (AMA)
 
 ```bash
 az vm extension set \
@@ -318,7 +318,7 @@ az vm extension set \
 
 ---
 
-# 8. Configure Data Collection Rules
+## 8. Configure Data Collection Rules
 
 Create Data Collection Rules (DCR) to collect:
 
@@ -334,7 +334,7 @@ This enables VM Insights and advanced monitoring.
 
 ---
 
-# 9. Enable VM Insights
+## 9. Enable VM Insights
 
 VM Insights provides:
 
@@ -355,7 +355,7 @@ Azure Monitor
 
 ---
 
-# 10. Onboard to Azure Arc
+## 10. Onboard to Azure Arc
 
 Install the Azure Connected Machine Agent.
 
@@ -377,7 +377,7 @@ az connectedmachine list
 
 ---
 
-# 11. Validate Managed Identity
+## 11. Validate Managed Identity
 
 SSH into VM:
 
@@ -397,7 +397,7 @@ A successful response confirms Managed Identity functionality.
 
 ---
 
-# 12. Generate Test Metrics
+## 12. Generate Test Metrics
 
 Install stress tool:
 
@@ -426,7 +426,7 @@ dd if=/dev/zero of=test.img bs=1M count=5000
 
 ---
 
-# 13. Configure Alerting
+## 13. Configure Alerting
 
 Recommended Alerts:
 
@@ -441,7 +441,7 @@ Configure Action Groups for email notifications.
 
 ---
 
-# 14. Configure Cost Governance
+## 14. Configure Cost Governance
 
 Create monthly budget:
 
@@ -461,7 +461,7 @@ Notifications:
 
 ---
 
-# 15. Configure Auto Shutdown
+## 15. Configure Auto Shutdown
 
 Recommended:
 
@@ -473,7 +473,7 @@ This reduces unnecessary compute spend in development environments.
 
 ---
 
-# Validation Checklist
+## Validation Checklist
 
 | Validation          | Status |
 | ------------------- | ------ |
