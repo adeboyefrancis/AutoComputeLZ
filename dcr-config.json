@@ -1,0 +1,66 @@
+{
+  "location": "__LOCATION__",
+  "properties": {
+    "dataSources": {
+      "syslog": [
+        {
+          "name": "syslog",
+          "facilityNames": ["*"],
+          "logLevels": ["*"],
+          "streams": ["Microsoft-Syslog"]
+        }
+      ],
+      "performanceCounters": [
+        {
+          "name": "perfCounters",
+          "samplingFrequencyInSeconds": 60,
+          "streams": ["Microsoft-Perf", "Microsoft-InsightsMetrics"],
+          "counterSpecifiers": [
+            "Processor(_Total)\\% Processor Time",
+            "Memory\\Available Bytes",
+            "Memory\\% Used Memory",
+            "Logical Disk(_Total)\\% Free Space",
+            "Logical Disk(_Total)\\Disk Reads/sec",
+            "Logical Disk(_Total)\\Disk Writes/sec",
+            "Logical Disk(_Total)\\Disk Read Bytes/sec",
+            "Logical Disk(_Total)\\Disk Write Bytes/sec",
+            "Logical Disk(_Total)\\% Disk Read Time",
+            "Logical Disk(_Total)\\% Disk Write Time",
+            "Network Interface(*)\\Bytes Received/sec",
+            "Network Interface(*)\\Bytes Sent/sec"
+          ]
+        }
+      ],
+      "extensions": [
+        {
+          "name": "DependencyAgentDataSource",
+          "streams": ["Microsoft-ServiceMap"],
+          "extensionName": "DependencyAgent",
+          "extensionSettings": {}
+        }
+      ]
+    },
+    "destinations": {
+      "logAnalytics": [
+        {
+          "name": "laws",
+          "workspaceResourceId": "__WORKSPACE_ID__"
+        }
+      ]
+    },
+    "dataFlows": [
+      {
+        "streams": ["Microsoft-Syslog", "Microsoft-Perf"],
+        "destinations": ["laws"]
+      },
+      {
+        "streams": ["Microsoft-InsightsMetrics"],
+        "destinations": ["laws"]
+      },
+      {
+        "streams": ["Microsoft-ServiceMap"],
+        "destinations": ["laws"]
+      }
+    ]
+  }
+}
