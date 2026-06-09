@@ -1,3 +1,7 @@
+# Folders / Env
 key_pair/*
 reports/
 .env.local
+.env
+.vscode/
+.DS_Store
